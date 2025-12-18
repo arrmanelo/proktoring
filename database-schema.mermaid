@@ -1,0 +1,88 @@
+erDiagram
+    users ||--o{ tests : creates
+    users ||--o{ test_sessions : takes
+    tests ||--o{ questions : contains
+    questions ||--o{ answer_options : has
+    tests ||--o{ test_sessions : has
+    test_sessions ||--o{ student_answers : contains
+    test_sessions ||--o{ proctoring_records : has
+    questions ||--o{ student_answers : answered_in
+
+    users {
+        uuid id PK
+        string email UK
+        string password_hash
+        string full_name
+        enum role "student, admin, organizer, superuser"
+        timestamp created_at
+        timestamp updated_at
+        boolean is_active
+    }
+
+    tests {
+        uuid id PK
+        uuid created_by FK
+        string title
+        text description
+        int duration_minutes
+        int passing_score
+        int total_points
+        boolean is_published
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    questions {
+        uuid id PK
+        uuid test_id FK
+        text question_text
+        enum question_type "single_choice, multiple_choice, text_answer, number_answer"
+        int points
+        string image_url
+        jsonb correct_answer "for validation"
+        int order_index
+        timestamp created_at
+    }
+
+    answer_options {
+        uuid id PK
+        uuid question_id FK
+        text option_text
+        boolean is_correct
+        int order_index
+    }
+
+    test_sessions {
+        uuid id PK
+        uuid test_id FK
+        uuid student_id FK
+        timestamp started_at
+        timestamp completed_at
+        int score
+        enum status "in_progress, completed, expired"
+        string ip_address
+        jsonb metadata
+    }
+
+    student_answers {
+        uuid id PK
+        uuid session_id FK
+        uuid question_id FK
+        text answer_text
+        jsonb answer_data "for multiple choice"
+        boolean is_correct
+        int points_earned
+        timestamp answered_at
+    }
+
+    proctoring_records {
+        uuid id PK
+        uuid session_id FK
+        string video_url
+        enum record_type "camera, screen, audio"
+        bigint file_size
+        int duration_seconds
+        jsonb metadata "IP, browser, etc"
+        timestamp created_at
+        timestamp expires_at
+    }
