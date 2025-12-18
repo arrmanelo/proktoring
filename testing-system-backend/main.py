@@ -59,14 +59,14 @@ async def health_check():
     return {"status": "ok"}
 
 
-# Import and include routers (will create these next)
-# from routes import auth, tests, questions, sessions, proctoring, results
-# app.include_router(auth.router, prefix="/api/auth", tags=["Authentication"])
-# app.include_router(tests.router, prefix="/api/tests", tags=["Tests"])
-# app.include_router(questions.router, prefix="/api/questions", tags=["Questions"])
-# app.include_router(sessions.router, prefix="/api/sessions", tags=["Test Sessions"])
-# app.include_router(proctoring.router, prefix="/api/proctoring", tags=["Proctoring"])
-# app.include_router(results.router, prefix="/api/results", tags=["Results"])
+# Import and include routers
+from routes import auth, tests, questions, sessions, proctoring, results
+app.include_router(auth.router, prefix="/api/auth", tags=["Authentication"])
+app.include_router(tests.router, prefix="/api/tests", tags=["Tests"])
+app.include_router(questions.router, prefix="/api/questions", tags=["Questions"])
+app.include_router(sessions.router, prefix="/api/sessions", tags=["Test Sessions"])
+app.include_router(proctoring.router, prefix="/api/proctoring", tags=["Proctoring"])
+app.include_router(results.router, prefix="/api/results", tags=["Results"])
 
 
 if __name__ == "__main__":
